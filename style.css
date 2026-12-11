@@ -1,0 +1,444 @@
+/* Palaton */
+:root {
+  --dark-brown: #3E2723;      /* Primary Brand Brown */
+  --medium-brown: #6D4C41;    /* Hover & Secondary Accent */
+  --warm-tan: #A1887F;        /* Subtle Borders & Icons */
+  --caramel-gold: #C88A2B;    /* Highlight Badges */
+  --cream-bg: #FAF6F0;        /* Warm Cream Section Background */
+  --white: #FFFFFF;           /* Clean White Cards & Header */
+  --text-dark: #241711;       /* High-Contrast Charcoal-Brown Text */
+  --text-muted: #5D4037;      /* Secondary Description Text */
+  --border-light: #E6DDD6;    /* Crisp Card Borders */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* Crisp White Sticky Header */
+header {
+  background-color: var(--white);
+  padding: 0.9rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 2px 6px rgba(62, 39, 35, 0.06);
+}
+
+.logo {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--dark-brown);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a {
+  color: var(--text-dark);
+  text-decoration: none;
+  margin-left: 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+nav a:hover, nav a.active {
+  color: var(--dark-brown);
+  border-bottom: 3px solid var(--dark-brown);
+}
+
+/* HelloFresh Split Hero Section */
+.hero {
+  background-color: var(--cream-bg);
+  padding: 4rem 5%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--dark-brown);
+  margin-bottom: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Image Placeholders (Rounded Meal-Kit Style) */
+.image-placeholder {
+  background-color: #EFE8E0;
+  border: 2px dashed var(--warm-tan);
+  color: var(--dark-brown);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 12px;
+  padding: 20px;
+  font-weight: 600;
+}
+
+.hero-img-box {
+  height: 360px;
+  box-shadow: 0 10px 25px rgba(62, 39, 35, 0.12);
+}
+
+.card-img-box {
+  height: 200px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Pill & Rounded Buttons */
+.btn {
+  display: inline-block;
+  background-color: var(--dark-brown);
+  color: var(--white);
+  padding: 13px 26px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: 2px solid var(--dark-brown);
+  cursor: pointer;
+  margin-right: 10px;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: var(--medium-brown);
+  border-color: var(--medium-brown);
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: var(--dark-brown);
+  border: 2px solid var(--dark-brown);
+}
+
+.btn-outline:hover {
+  background-color: var(--cream-bg);
+}
+
+.btn-full {
+  width: 100%;
+  margin-right: 0;
+}
+
+/* Centered Section Headings */
+.container {
+  max-width: 1140px;
+  margin: auto;
+  padding: 4rem 5%;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem auto;
+}
+
+.section-title {
+  color: var(--dark-brown);
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* 4-Column "Why Palaton?" Value Row */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.feature-item {
+  padding: 15px;
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  background-color: var(--cream-bg);
+  border: 2px solid var(--caramel-gold);
+  color: var(--dark-brown);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px auto;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.feature-item h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  color: var(--dark-brown);
+}
+
+/* Meal-Kit Cards */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 12px rgba(62, 39, 35, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(62, 39, 35, 0.12);
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.badge {
+  background-color: var(--cream-bg);
+  color: var(--dark-brown);
+  border: 1px solid var(--warm-tan);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  color: var(--dark-brown);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.sealed-note {
+  font-size: 0.85rem;
+  color: var(--caramel-gold);
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.price-tag {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--dark-brown);
+  margin-bottom: 8px;
+}
+
+/* Plan Customizer Box (Appliance & Headcount Panel) */
+.filter-panel {
+  background-color: var(--cream-bg);
+  padding: 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  margin-bottom: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.filter-group label.group-title {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--dark-brown);
+  margin-bottom: 12px;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+/* Pill Checkboxes */
+.checkbox-list label {
+  background-color: var(--white);
+  border: 1px solid var(--warm-tan);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+select, input[type="text"], textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--warm-tan);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: var(--white);
+  color: var(--text-dark);
+}
+
+.zigzag-section {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin-top: 2.5rem;
+}
+
+.zigzag-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+/* Flips the image to the right column on the second row */
+.zigzag-row.reverse .zigzag-media {
+  order: 2;
+}
+
+.zigzag-row.reverse .zigzag-content {
+  order: 1;
+}
+
+.zigzag-media {
+  position: relative;
+}
+
+/* Inherits background, dashed border & flex centering from .image-placeholder */
+.zigzag-img-box {
+  width: 100%;
+  height: 310px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(62, 39, 35, 0.12);
+}
+
+.zigzag-content h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--dark-brown);
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin-bottom: 14px;
+}
+
+.zigzag-content p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.zigzag-content .price-tag {
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+/* Floating Pill Badges */
+.pill-tag {
+  position: absolute;
+  background-color: var(--caramel-gold);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(62, 39, 35, 0.22);
+  letter-spacing: 1px;
+}
+
+.tag-1 {
+  top: 22%;
+  right: 10%;
+}
+
+.tag-2 {
+  bottom: 32%;
+  left: 8%;
+}
+
+.tag-3 {
+  bottom: 12%;
+  right: 14%;
+}
+
+/* Clean Minimal Footer */
+footer {
+  background-color: var(--dark-brown);
+  color: #EFEBE9;
+  text-align: center;
+  padding: 2.5rem 5%;
+  margin-top: 4rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hero, .filter-panel {
+    grid-template-columns: 1fr;
+  }
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  nav a {
+    margin: 0 10px;
+  }
+}

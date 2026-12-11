@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palaton | Filipino Food Delivery & DIY Ingredient Kits</title>
+  <link rel="stylesheet" href="css/style.css">
+
+<body>
+
+<header>
+  <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D49B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M6 12h12M12 6v12M8 8l8 8M16 8l-8 8" stroke-opacity="0.6"></path>
+    </svg>
+    Palaton
+  </a>
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="menu.html">Ready-to-Eat Menu</a>
+    <a href="diy-kits.html">DIY Kits</a>
+    <a href="about.html">About & Contact</a>
+  </nav>
+</header>
+
+<!-- Hero Banner -->
+<section class="hero">
+  <div>
+    <h1>Craving Filipino Kakanin? Order Cooked or DIY at Home.</h1>
+    <p>At <strong>Palaton</strong>, order freshly cooked delicacies at fixed prices—or choose a DIY Ingredient Kit tailored to your household appliances and serving size, with the printed recipe &amp; procedure delivered in person inside your box.</p>
+    <a href="menu.html" class="btn">Order Ready-to-Eat</a>
+    <a href="diy-kits.html" class="btn btn-outline">Build a DIY Kit</a>
+  </div>
+  <div class="image-placeholder hero-img-box">
+    <img src="img/hero-kakanin.jpg" alt="Hello" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+  </div>
+</section>
+
+<!-- Zigzag / Alternating Layout -->
+<section class="container">
+  <h2 class="section-title">Featured Kakanin Options</h2>
+  <p class="subtitle">Choose between freshly steamed trays or pre-measured DIY boxes.</p>
+
+  <div class="zigzag-section">
+
+    <!-- Row 1: Image Left, Text Right -->
+    <div class="zigzag-row">
+      <div class="zigzag-media">
+        <div class="image-placeholder zigzag-img-box">
+          <img src="img/sapin-sapin.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+        </div>
+        <!-- Floating Green Badges -->
+        <span class="pill-tag tag-1">Fixed Price</span>
+        <span class="pill-tag tag-2">Serves 6–8</span>
+        <span class="pill-tag tag-3">Ready-to-Eat</span>
+      </div>
+
+      <div class="zigzag-content">
+        <h2>Layered Sapin-Sapin (Cooked Tray)</h2>
+        <p><strong>Contains:</strong> Glutinous rice flour, coconut milk, ube halaya, ripe langka (jackfruit), sugar, and toasted latik.</p>
+        <p class="price-tag">₱320.00 (Fixed)</p>
+        <button class="btn" onclick="alert('Added Ready-to-Eat Sapin-Sapin (₱320) to your Palaton order!')">Order Cooked Dish</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Text Left, Image Right -->
+    <div class="zigzag-row reverse">
+      <div class="zigzag-media diy-card" data-appliance="steamer">
+        <div class="image-placeholder zigzag-img-box">
+          <img src="img/DIY-sapin-sapin.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+        </div>
+        <!-- Floating Green Badges -->
+        <span class="pill-tag tag-1">Steamer / Rice Cooker</span>
+        <span class="pill-tag tag-2">Pre-measured</span>
+        <span class="pill-tag tag-3">Printed Recipe Included</span>
+      </div>
+
+      <div class="zigzag-content">
+        <h2>DIY Sapin-Sapin Kit</h2>
+        <p><strong>Contains:</strong> Glutinous rice flour, coconut milk, ube flavoring, jackfruit strips, sugar, and coconut cream.</p>
+        <p class="sealed-note">*Printed recipe &amp; procedure included in person upon delivery.</p>
+        <p class="price-tag">Kit Price: ₱<span class="dynamic-price" data-base="180">180</span></p>
+        <a href="diy-kits.html" class="btn">Customize &amp; Order DIY Kit</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- How Palaton Works (3-Column Grid) -->
+<div class="container">
+  <h2 class="section-title">How Palaton Works</h2>
+  <p class="subtitle">Two ways to enjoy authentic Filipino delicacies.</p>
+  <div class="grid-3">
+    <div class="card">
+      <div class="image-placeholder card-img-box">
+        <img src="img/cooked-platter.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <h3>1. Fixed-Price Delivery</h3>
+      <p>Want it ready to eat? Order freshly cooked Filipino kakanin trays delivered straight to your door at fixed prices.</p>
+      <a href="menu.html" class="btn">View Menu</a>
+    </div>
+    <div class="card">
+      <div class="image-placeholder card-img-box">
+        <img src="img/pre-measured.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <h3>2. DIY Ingredient Kits</h3>
+      <p>See what each kit contains online. We deliver the raw ingredients plus your exclusive step-by-step recipe card in person.</p>
+      <a href="diy-kits.html" class="btn">Browse DIY Kits</a>
+    </div>
+    <div class="card">
+      <div class="image-placeholder card-img-box">
+        <img src="img/cooking-appliances.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <h3>3. Kitchen &amp; Group Matcher</h3>
+      <p>Filter kits by the appliances available in your home and adjust the price automatically based on how many people you are feeding.</p>
+      <a href="diy-kits.html" class="btn">Match My Kitchen</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Palaton Food &amp; DIY Kits | Final Output</p>
+</footer>
+
+</body>
+</html>

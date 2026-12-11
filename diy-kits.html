@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIY Ingredient Kits | Palaton</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Palaton</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Ready-to-Eat Menu</a>
+    <a href="diy-kits.html" class="active">DIY Kits</a>
+    <a href="about.html">About & Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2 class="section-title">DIY Ingredient Kits</h2>
+  <p class="subtitle">See what each kit contains below. The step-by-step recipe &amp; cooking procedure is provided exclusively in person upon delivery of your order.</p>
+
+  <!-- Interactive Appliance & Headcount Control Panel -->
+  <div class="filter-panel">
+    <div class="filter-group">
+      <label>1. Select Appliances Available in Your Household:</label>
+      <div class="checkbox-list">
+        <label><input type="checkbox" class="appliance-cb" value="stove" checked onchange="filterDishes()"> Stove / Wok</label>
+        <label><input type="checkbox" class="appliance-cb" value="steamer" checked onchange="filterDishes()"> Steamer / Rice Cooker</label>
+        <label><input type="checkbox" class="appliance-cb" value="oven" checked onchange="filterDishes()"> Oven / Toaster</label>
+      </div>
+      <small style="color: #6D4C41;">Uncheck appliances you don't own to see dishes you can make at home.</small>
+    </div>
+
+    <div class="filter-group">
+      <label for="servings">2. How many people are you feeding?</label>
+      <select id="servings" onchange="updatePrices()">
+        <option value="1">2 - 3 People (Solo / Pair Kit - 1x)</option>
+        <option value="1.8">4 - 6 People (Family Kit - 1.8x)</option>
+        <option value="2.5">8 - 10 People (Party Bilao Kit - 2.5x)</option>
+      </select>
+      <small style="color: #6D4C41;">Ingredient portions and kit prices adjust automatically.</small>
+    </div>
+  </div>
+
+  <!-- DIY Kit Cards -->
+  <div class="grid-3">
+    <!-- DIY 1: Requires Stove -->
+    <div class="card diy-card" data-appliance="stove">
+      <div class="image-placeholder card-img-box">
+        <img src="img/biko-diy.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <span class="badge">Requires: Stove / Wok</span>
+      <h3>DIY Classic Biko Kit</h3>
+      <p><strong>Contains:</strong> Glutinous rice (malagkit), pure coconut milk (gata), coconut cream, muscovado brown sugar, salt, and fresh banana leaves.</p>
+      <p class="sealed-note">*Printed recipe &amp; procedure included in person upon delivery.</p>
+      <p class="price-tag">Kit Price: ₱<span class="dynamic-price" data-base="150">150</span></p>
+      <button class="btn" onclick="orderKit('DIY Classic Biko Kit', this)">Order DIY Kit</button>
+    </div>
+
+    <!-- DIY 2: Requires Steamer -->
+    <div class="card diy-card" data-appliance="steamer">
+      <div class="image-placeholder card-img-box">
+        <img src="img/puto-diy.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <span class="badge">Requires: Steamer / Rice Cooker</span>
+      <h3>DIY Puto Cheese Kit</h3>
+      <p><strong>Contains:</strong> Rice flour, white sugar, baking powder, evaporated milk, butter, and sliced cheddar cheese.</p>
+      <p class="sealed-note">*Printed recipe &amp; procedure included in person upon delivery.</p>
+      <p class="price-tag">Kit Price: ₱<span class="dynamic-price" data-base="110">110</span></p>
+      <button class="btn" onclick="orderKit('DIY Puto Cheese Kit', this)">Order DIY Kit</button>
+    </div>
+
+    <!-- DIY 3: Requires Oven -->
+    <div class="card diy-card" data-appliance="oven">
+      <div class="image-placeholder card-img-box">
+        <img src="img/bibingka-diy.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+      </div>
+      <span class="badge">Requires: Oven / Toaster</span>
+      <h3>DIY Special Bibingka Kit</h3>
+      <p><strong>Contains:</strong> Galapong rice flour, coconut milk, eggs, sugar, butter, salted duck egg, grated coconut, and banana leaves.</p>
+      <p class="sealed-note">*Printed recipe &amp; procedure included in person upon delivery.</p>
+      <p class="price-tag">Kit Price: ₱<span class="dynamic-price" data-base="160">160</span></p>
+      <button class="btn" onclick="orderKit('DIY Special Bibingka Kit', this)">Order DIY Kit</button>
+    </div>
+  </div>
+
+  <!-- DIY 4: Requires Steamer -->
+  <div class="card diy-card" data-appliance="steamer">
+    <div class="image-placeholder card-img-box">
+      <img src="img/DIY-sapin-sapin.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"/>
+    </div>
+    <span class="badge">Requires: Steamer / Rice Cooker</span>
+    <h3>DIY Sapin-Sapin Kit</h3>
+    <p><strong>Contains:</strong> Glutinous rice flour, coconut milk, ube flavoring, jackfruit strips, sugar, and coconut cream.</p>
+    <p class="sealed-note">*Printed recipe &amp; procedure included in person upon delivery.</p>
+    <p class="price-tag">Kit Price: ₱<span class="dynamic-price" data-base="180">180</span></p>
+    <button class="btn" onclick="orderKit('DIY Sapin-Sapin Kit', this)">Order DIY Kit</button>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Palaton Food &amp; DIY Kits | Coding Class Project</p>
+</footer>
+
+<!-- JavaScript for Appliance Matching & Headcount Price Adjustment -->
+<script>
+  function filterDishes() {
+    const checkedAppliances = Array.from(document.querySelectorAll('.appliance-cb:checked')).map(cb => cb.value);
+    const cards = document.querySelectorAll('.diy-card');
+
+    cards.forEach(card => {
+      const required = card.getAttribute('data-appliance');
+      if (checkedAppliances.includes(required)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function updatePrices() {
+    const multiplier = parseFloat(document.getElementById('servings').value);
+    const priceElements = document.querySelectorAll('.dynamic-price');
+
+    priceElements.forEach(el => {
+      const basePrice = parseFloat(el.getAttribute('data-base'));
+      el.innerText = Math.round(basePrice * multiplier);
+    });
+  }
+
+  function orderKit(kitName, button) {
+    const card = button.closest('.card');
+    const currentPrice = card.querySelector('.dynamic-price').innerText;
+    const servingText = document.getElementById('servings').selectedOptions[0].text;
+    alert(`Added ${kitName} (${servingText}) for ₱${currentPrice} to your Palaton delivery! Your recipe & procedure card will be included in person upon delivery.`);
+  }
+</script>
+
+</body>
+</html>
